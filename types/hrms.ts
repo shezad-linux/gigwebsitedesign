@@ -174,6 +174,7 @@ export interface ApprovedOfferVerificationView {
   verificationType: "offer_letter";
   verificationStatus: "Verified";
   offerReferenceNumber: string;
+  employeeId?: string | null;
   candidateName: string;
   designation: string;
   department: string;

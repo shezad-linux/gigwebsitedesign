@@ -989,6 +989,22 @@ export const HrmsVerificationTab: React.FC = () => {
             </div>
             <div>
               <label className="block font-semibold mb-1">
+                Linked Employee ID (Optional)
+              </label>
+              <input
+                value={offerForm.employeeId}
+                onChange={(e) =>
+                  setOfferForm({
+                    ...offerForm,
+                    employeeId: e.target.value,
+                  })
+                }
+                placeholder="e.g. 876459390"
+                className="w-full rounded-lg border border-neutral-300 px-3 py-2 font-mono"
+              />
+            </div>
+            <div>
+              <label className="block font-semibold mb-1">
                 Candidate Name *
               </label>
               <input

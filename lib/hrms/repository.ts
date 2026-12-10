@@ -164,6 +164,7 @@ export function toApprovedOfferView(
     verificationType: "offer_letter",
     verificationStatus: "Verified",
     offerReferenceNumber: offer.offerReferenceNumber,
+    employeeId: offer.employeeId || null,
     candidateName: offer.candidateName,
     designation: offer.designation,
     department: offer.department,
@@ -1272,13 +1273,26 @@ export async function executeVerificationLookup(
         : { verified: false, status: "Record Not Found", data: null, verifiedAt };
     }
 
-    const { data: offerRow } = await client
+    let { data: offerRow } = await client
       .from("hrms_offer_letters")
       .select("*")
       .ilike("offer_reference_number", normalizedId)
       .eq("verification_status", "Approved")
       .eq("document_validated", true)
       .maybeSingle();
+
+    if (!offerRow) {
+      const byEmpRes = await client
+        .from("hrms_offer_letters")
+        .select("*")
+        .ilike("employee_id", normalizedId)
+        .eq("verification_status", "Approved")
+        .eq("document_validated", true)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      offerRow = byEmpRes.data;
+    }
 
     const foundOffer = offerRow ? mapSupabaseOffer(offerRow) : null;
     const isApproved = Boolean(foundOffer && foundOffer.hrApprovedAt);
@@ -1358,7 +1372,8 @@ export async function executeVerificationLookup(
 
   const matchOffer = state.offerLetters.find(
     (o) =>
-      o.offerReferenceNumber.toLowerCase() === normalizedId.toLowerCase() &&
+      (o.offerReferenceNumber.toLowerCase() === normalizedId.toLowerCase() ||
+        (o.employeeId && o.employeeId.toLowerCase() === normalizedId.toLowerCase())) &&
       o.verificationStatus === "Approved" &&
       o.documentValidated === true &&
       Boolean(o.hrApprovedAt)
