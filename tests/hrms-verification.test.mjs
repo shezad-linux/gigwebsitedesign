@@ -101,7 +101,8 @@ describe("HRMS Employee & Offer Letter Verification Architecture", () => {
     const verifyPage = fs.readFileSync(verifyPagePath, "utf8");
     assert.ok(verifyPage.includes("offer_letter"), "UI must support offer letter verification");
     assert.ok(verifyPage.includes("Offer Letter Verification (by Employee ID)"), "UI must include dedicated Offer Letter Verification section asking for Employee ID");
-    assert.ok(verifyPage.includes("employeeConsent"), "UI must require explicit employee consent");
+    assert.ok(verifyPage.includes("Open to All Visitors"), "Offer Letter Verification section must allow all visitors by default");
+    assert.ok(verifyPage.includes("employeeConsent"), "UI must require explicit employee consent for employee verification");
 
     const repoSource = fs.readFileSync(path.join(ROOT, "lib", "hrms", "repository.ts"), "utf8");
     assert.ok(repoSource.includes('ilike("employee_id", normalizedId)'), "Supabase offer verification must support Employee ID lookup");

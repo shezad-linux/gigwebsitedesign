@@ -93,25 +93,41 @@ export const hrmsCreateVerifierSchema = z.object({
   verifierEmail: z.string().trim().email("Valid verifier email is required"),
 });
 
-export const hrmsVerificationSearchSchema = z.object({
-  targetType: z.enum(["employee", "offer_letter"]).default("employee"),
-  identifier: z
-    .string()
-    .trim()
-    .min(3, "Enter a valid Employee ID or Offer Reference Number")
-    .max(60),
-  verifierName: z.string().trim().min(2, "Verifier full name is required").max(120),
-  verifierEmail: z.string().trim().email("Valid verifier email is required"),
-  verifierOrganization: z.string().trim().min(2, "Verifier organization is required").max(150),
-  consentReference: z
-    .string()
-    .trim()
-    .min(3, "Consent reference / authorization ID is required")
-    .max(120),
-  employeeConsent: z.literal(true, {
-    errorMap: () => ({
-      message: "Explicit employee/candidate consent is mandatory before performing verification.",
+export const hrmsVerificationSearchSchema = z.discriminatedUnion("targetType", [
+  z.object({
+    targetType: z.literal("employee"),
+    identifier: z
+      .string()
+      .trim()
+      .min(3, "Enter a valid Employee ID")
+      .max(60),
+    verifierName: z.string().trim().min(2, "Verifier full name is required").max(120),
+    verifierEmail: z.string().trim().email("Valid verifier email is required"),
+    verifierOrganization: z.string().trim().min(2, "Verifier organization is required").max(150),
+    consentReference: z
+      .string()
+      .trim()
+      .min(3, "Consent reference / authorization ID is required")
+      .max(120),
+    employeeConsent: z.literal(true, {
+      errorMap: () => ({
+        message: "Explicit employee/candidate consent is mandatory before performing verification.",
+      }),
     }),
+    verifierToken: z.string().trim().optional(),
   }),
-  verifierToken: z.string().trim().optional(),
-});
+  z.object({
+    targetType: z.literal("offer_letter"),
+    identifier: z
+      .string()
+      .trim()
+      .min(3, "Enter a valid Employee ID or Offer Reference Number")
+      .max(60),
+    verifierName: z.string().trim().max(120).optional().default("Public Visitor"),
+    verifierEmail: z.string().trim().email().optional().or(z.literal("")).default("visitor@public.lookup"),
+    verifierOrganization: z.string().trim().max(150).optional().default("Public Offer Check"),
+    consentReference: z.string().trim().max(120).optional().default("PUBLIC-OFFER-CHECK"),
+    employeeConsent: z.boolean().optional().default(true),
+    verifierToken: z.string().trim().optional(),
+  }),
+]);

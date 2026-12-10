@@ -50,9 +50,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 2. Parse & validate payload including mandatory employeeConsent === true
+    // 2. Parse & validate payload
     const body = await request.json();
-    const parsed = hrmsVerificationSearchSchema.safeParse(body);
+    const normalizedBody = {
+      targetType: body?.targetType || "employee",
+      ...body,
+    };
+    const parsed = hrmsVerificationSearchSchema.safeParse(normalizedBody);
     if (!parsed.success) {
       return NextResponse.json(
         { error: "Validation failed", details: parsed.error.flatten() },
@@ -62,17 +66,20 @@ export async function POST(request: NextRequest) {
 
     const input = parsed.data;
 
-    // 3. Access Control: Require valid Verifier Token OR active HR Admin/Reviewer session
+    // 3. Access Control:
+    // - Offer Letter verification is open to all visitors by default (rate-limited & audit-logged, only returning HR-approved non-confidential fields).
+    // - Employee background verification strictly requires an authorized Verifier Token OR active HR Admin/Reviewer session + explicit employee consent.
+    let actorRole = input.targetType === "offer_letter" ? "public_visitor" : "authorized_verifier";
+    let isAuthorized = input.targetType === "offer_letter";
+
     const headerToken = request.headers.get("x-verifier-token") || "";
     const providedToken = (headerToken || input.verifierToken || "").trim();
-
-    let actorRole = "authorized_verifier";
-    let isAuthorized = false;
 
     if (providedToken) {
       const tokenCheck = await verifyVerifierToken(providedToken);
       if (tokenCheck.authorized) {
         isAuthorized = true;
+        actorRole = "authorized_verifier";
       }
     }
 
@@ -90,8 +97,8 @@ export async function POST(request: NextRequest) {
         targetType: input.targetType,
         targetIdentifier: input.identifier,
         actorRole: "unauthorized_verifier",
-        actorIdentifier: input.verifierEmail.toLowerCase(),
-        consentConfirmed: input.employeeConsent,
+        actorIdentifier: (input.verifierEmail || "unknown").toLowerCase(),
+        consentConfirmed: Boolean(input.employeeConsent),
         outcome: "Denied",
         ipAddress,
         details: {
@@ -103,7 +110,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           error:
-            "Access denied. A valid HR-issued Verifier Access Token or authenticated HR Admin session is required.",
+            "Access denied. A valid HR-issued Verifier Access Token or authenticated HR Admin session is required for employee records.",
         },
         { status: 403 }
       );
@@ -113,11 +120,11 @@ export async function POST(request: NextRequest) {
     const result = await executeVerificationLookup({
       targetType: input.targetType,
       identifier: input.identifier,
-      verifierName: input.verifierName,
-      verifierEmail: input.verifierEmail,
-      verifierOrganization: input.verifierOrganization,
-      consentReference: input.consentReference,
-      employeeConsent: input.employeeConsent,
+      verifierName: input.verifierName || "Public Visitor",
+      verifierEmail: input.verifierEmail || "visitor@public.lookup",
+      verifierOrganization: input.verifierOrganization || "Public Offer Check",
+      consentReference: input.consentReference || "PUBLIC-OFFER-CHECK",
+      employeeConsent: Boolean(input.employeeConsent),
       actorRole,
       ipAddress,
     });

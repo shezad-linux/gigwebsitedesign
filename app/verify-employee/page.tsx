@@ -233,19 +233,38 @@ function VerifyEmployeeContent() {
         headers["x-verifier-token"] = verifierToken.trim();
       }
 
+      const payload =
+        targetType === "offer_letter"
+          ? {
+              targetType: "offer_letter",
+              identifier: identifier.trim(),
+              ...(verifierName.trim() ? { verifierName: verifierName.trim() } : {}),
+              ...(verifierEmail.trim() ? { verifierEmail: verifierEmail.trim() } : {}),
+              ...(verifierOrganization.trim()
+                ? { verifierOrganization: verifierOrganization.trim() }
+                : {}),
+              ...(consentReference.trim()
+                ? { consentReference: consentReference.trim() }
+                : {}),
+              ...(verifierToken.trim()
+                ? { verifierToken: verifierToken.trim() }
+                : {}),
+            }
+          : {
+              targetType: "employee",
+              identifier: identifier.trim(),
+              verifierName: verifierName.trim(),
+              verifierEmail: verifierEmail.trim(),
+              verifierOrganization: verifierOrganization.trim(),
+              consentReference: consentReference.trim(),
+              employeeConsent,
+              verifierToken: verifierToken.trim() || undefined,
+            };
+
       const res = await fetch("/api/hrms/verify", {
         method: "POST",
         headers,
-        body: JSON.stringify({
-          targetType,
-          identifier: identifier.trim(),
-          verifierName: verifierName.trim(),
-          verifierEmail: verifierEmail.trim(),
-          verifierOrganization: verifierOrganization.trim(),
-          consentReference: consentReference.trim(),
-          employeeConsent,
-          verifierToken: verifierToken.trim() || undefined,
-        }),
+        body: JSON.stringify(payload),
       });
 
       const json = await res.json();
@@ -483,15 +502,21 @@ function VerifyEmployeeContent() {
           />
         </section>
 
-        {/* SECTION 2: OFFER LETTER VERIFICATION (BY EMPLOYEE ID) */}
+        {/* SECTION 2: OFFER LETTER VERIFICATION (BY EMPLOYEE ID - OPEN TO ALL VISITORS) */}
         <section className="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
           <div className="space-y-1">
-            <h2 className="text-lg font-bold text-neutral-900 flex items-center gap-2">
-              <FileText className="w-5 h-5 text-black" />
-              3. Offer Letter Verification (by Employee ID)
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-lg font-bold text-neutral-900 flex items-center gap-2">
+                <FileText className="w-5 h-5 text-black" />
+                3. Offer Letter Verification (by Employee ID)
+              </h2>
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
+                Open to All Visitors
+              </span>
+            </div>
             <p className="text-xs text-neutral-500">
-              Verify an issued and HR-approved offer letter using the Employee ID.
+              Verify an issued and HR-approved offer letter using the Employee ID
+              (or Offer Reference Number). No access token required.
             </p>
           </div>
 
@@ -520,9 +545,7 @@ function VerifyEmployeeContent() {
             </div>
             <button
               type="submit"
-              disabled={
-                offerLoading || !offerEmployeeIdQuery.trim() || !canRunLookup
-              }
+              disabled={offerLoading || !offerEmployeeIdQuery.trim()}
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-black px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-neutral-800 disabled:opacity-50 transition-colors"
             >
               {offerLoading ? (
