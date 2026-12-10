@@ -154,6 +154,36 @@ export function toApprovedEmployeeView(
 }
 
 /**
+ * Derives an approved offer view when an HR-approved employee record has an
+ * explicitly Validated "Offer Letter" document in hrms_employment_documents.
+ */
+function toApprovedOfferFromEmployeeDoc(
+  employee: HrmsEmployeeRecord,
+  doc: HrmsEmploymentDocument,
+  verifiedAt = new Date().toISOString()
+): ApprovedOfferVerificationView {
+  return {
+    verificationType: "offer_letter",
+    verificationStatus: "Verified",
+    offerReferenceNumber: doc.documentReference,
+    employeeId: employee.employeeId,
+    candidateName: employee.fullName,
+    designation: employee.designation,
+    department: employee.department,
+    workLocation: employee.workLocation,
+    employmentType: employee.employmentType,
+    legalEntity: employee.legalEntity,
+    proposedDateOfJoining: employee.reportedDateOfJoining,
+    issuanceDate: (doc.validatedAt || doc.createdAt).slice(0, 10),
+    documentHashPreview: doc.sha256Checksum.slice(0, 16),
+    hrApprovedAt: employee.hrApprovedAt || employee.updatedAt,
+    recordCreatedAt: doc.createdAt,
+    verifiedAt,
+    confidentialFieldsExcluded: true,
+  };
+}
+
+/**
  * Projects strictly non-confidential fields for verified offer letter lookups.
  */
 export function toApprovedOfferView(
@@ -1295,7 +1325,43 @@ export async function executeVerificationLookup(
     }
 
     const foundOffer = offerRow ? mapSupabaseOffer(offerRow) : null;
-    const isApproved = Boolean(foundOffer && foundOffer.hrApprovedAt);
+    let approvedView: ApprovedOfferVerificationView | null =
+      foundOffer && foundOffer.hrApprovedAt
+        ? toApprovedOfferView(foundOffer, verifiedAt)
+        : null;
+
+    if (!approvedView) {
+      const { data: empRow } = await client
+        .from("hrms_employees")
+        .select("*")
+        .ilike("employee_id", normalizedId)
+        .eq("verification_status", "Approved")
+        .eq("document_validated", true)
+        .maybeSingle();
+
+      if (empRow && empRow.hr_approved_at) {
+        const { data: docRow } = await client
+          .from("hrms_employment_documents")
+          .select("*")
+          .eq("target_type", "employee")
+          .eq("target_id", empRow.id)
+          .eq("document_type", "Offer Letter")
+          .eq("validation_status", "Validated")
+          .order("validated_at", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+
+        if (docRow) {
+          approvedView = toApprovedOfferFromEmployeeDoc(
+            mapSupabaseEmployee(empRow),
+            mapSupabaseDocument(docRow),
+            verifiedAt
+          );
+        }
+      }
+    }
+
+    const isApproved = Boolean(approvedView);
 
     await client.from("hrms_audit_logs").insert({
       event_type: "VERIFIER_SEARCH_OFFER_LETTER",
@@ -1312,11 +1378,11 @@ export async function executeVerificationLookup(
       },
     });
 
-    return isApproved && foundOffer
+    return approvedView
       ? {
           verified: true,
           status: "Verified",
-          data: toApprovedOfferView(foundOffer, verifiedAt),
+          data: approvedView,
           verifiedAt,
         }
       : { verified: false, status: "Record Not Found", data: null, verifiedAt };
@@ -1379,6 +1445,36 @@ export async function executeVerificationLookup(
       Boolean(o.hrApprovedAt)
   );
 
+  let approvedLocalView: ApprovedOfferVerificationView | null = matchOffer
+    ? toApprovedOfferView(matchOffer, verifiedAt)
+    : null;
+
+  if (!approvedLocalView) {
+    const empMatch = state.employees.find(
+      (e) =>
+        e.employeeId.toLowerCase() === normalizedId.toLowerCase() &&
+        e.verificationStatus === "Approved" &&
+        e.documentValidated === true &&
+        Boolean(e.hrApprovedAt)
+    );
+    if (empMatch) {
+      const offerDoc = state.documents.find(
+        (d) =>
+          d.targetType === "employee" &&
+          d.targetId === empMatch.id &&
+          d.documentType === "Offer Letter" &&
+          d.validationStatus === "Validated"
+      );
+      if (offerDoc) {
+        approvedLocalView = toApprovedOfferFromEmployeeDoc(
+          empMatch,
+          offerDoc,
+          verifiedAt
+        );
+      }
+    }
+  }
+
   appendAuditEntry(state, {
     eventType: "VERIFIER_SEARCH_OFFER_LETTER",
     targetType: "offer_letter",
@@ -1386,7 +1482,7 @@ export async function executeVerificationLookup(
     actorRole: params.actorRole,
     actorIdentifier: params.verifierEmail.trim().toLowerCase(),
     consentConfirmed: params.employeeConsent,
-    outcome: matchOffer ? "Success" : "Not Found",
+    outcome: approvedLocalView ? "Success" : "Not Found",
     ipAddress: params.ipAddress,
     details: {
       verifierOrganization: params.verifierOrganization.trim(),
@@ -1395,11 +1491,11 @@ export async function executeVerificationLookup(
   });
   writeLocalStore(state, storePath);
 
-  return matchOffer
+  return approvedLocalView
     ? {
         verified: true,
         status: "Verified",
-        data: toApprovedOfferView(matchOffer, verifiedAt),
+        data: approvedLocalView,
         verifiedAt,
       }
     : { verified: false, status: "Record Not Found", data: null, verifiedAt };
