@@ -79,7 +79,7 @@ export default function MasterAppsTermsPage() {
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
             These Master Terms and Conditions (&ldquo;Master Terms&rdquo; or &ldquo;EULA&rdquo;) constitute a legally binding
-            agreement between you (&ldquo;User&rdquo;, &ldquo;you&rdquo;) and <strong>Shezad / Remotasks Studio</strong> (&ldquo;Publisher&rdquo;,
+            agreement between you (&ldquo;User&rdquo;, &ldquo;you&rdquo;) and <strong>Remotasks Studio</strong> (&ldquo;Publisher&rdquo;,
             &ldquo;Developer&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). They govern your download, installation, access, and use of all mobile
             software applications, games, features, and content distributed via the Google Play Store.
           </p>
@@ -465,7 +465,7 @@ export default function MasterAppsTermsPage() {
                 For questions, support requests, or intellectual property inquiries regarding our Google Play apps, please contact:
               </p>
               <div className="text-xs space-y-1 font-mono text-slate-800 pt-1">
-                <div>Developer / Publisher: Shezad / Remotasks Studio</div>
+                <div>Developer / Publisher: Remotasks Studio</div>
                 <div>Legal &amp; Privacy Email: <a href="mailto:legal@remotasks.si" className="text-indigo-600 underline">legal@remotasks.si</a></div>
                 <div>Support Email: <a href="mailto:support@remotasks.si" className="text-indigo-600 underline">support@remotasks.si</a></div>
                 <div>Official Domain: <a href="https://remotasks.si" className="text-indigo-600 underline">https://remotasks.si</a></div>
@@ -493,3 +493,4 @@ export default function MasterAppsTermsPage() {
     </div>
   );
 }
+

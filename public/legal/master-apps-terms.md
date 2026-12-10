@@ -1,6 +1,6 @@
 # Master Terms & Conditions (EULA) for Mobile Applications Published on Google Play Store
 
-**Publisher / Developer Entity:** Shezad / Remotasks Studio (and associated publishing entities including Moonroot, Lumen Trail, and HomeDesignia)  
+**Publisher / Developer Entity:** Remotasks Studio (and associated publishing entities including Moonroot, Lumen Trail, and HomeDesignia)  
 **Effective Date:** January 1, 2026  
 **Last Updated:** November 2026  
 **Canonical Web URL:** [https://remotasks.si/apps/terms](https://remotasks.si/apps/terms)  
@@ -169,7 +169,7 @@ These Master Terms shall be governed by, and construed in accordance with, the l
 
 For any questions, legal notices, or developer inquiries concerning our Google Play applications, please contact:
 
-- **Entity / Developer:** Shezad / Remotasks Studio  
+- **Entity / Developer:** Remotasks Studio  
 - **Official Domain:** [https://remotasks.si](https://remotasks.si)  
 - **Dedicated Apps Terms URL:** [https://remotasks.si/apps/terms](https://remotasks.si/apps/terms)  
 - **Legal & Compliance Email:** legal@remotasks.si  
