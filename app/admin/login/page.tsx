@@ -286,7 +286,7 @@ function AdminLoginForm() {
                     <li>
                       <span className="text-white">Promote to admin role:</span> Run the SQL command with your email:
                       <pre className="mt-1 p-2 bg-[#121212] border border-neutral-800 rounded font-mono text-[10px] text-neutral-200 overflow-x-auto">
-                        SELECT public.assign_admin_role_by_email(&apos;shezad@remotasks.si&apos;, &apos;admin&apos;);
+                        SELECT public.assign_admin_role_by_email(&apos;admin@remotasks.si&apos;, &apos;admin&apos;);
                       </pre>
                     </li>
                     <li>

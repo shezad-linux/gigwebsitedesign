@@ -35,12 +35,12 @@ INSERT INTO public.portfolio_apps (
   true, NULL, 'INR', 'on_request', NULL, 2
 ),
 (
-  'city-cat-runner', 'City Cat Runner', 'com.shezadgames.citycatrunner',
+  'city-cat-runner', 'City Cat Runner', 'com.outlierhumans.citycatrunner',
   'Games & Interactive Entertainment',
   'Runner game formerly listed on Google Play. Currently suspended by Google Play and unavailable for public testing until reinstated.',
   ARRAY['Urban runner gameplay mechanics', 'Interactive obstacle avoidance', 'Currently suspended on Google Play', 'Available for acquisition and code transfer discussions'],
   'suspended', false, true,
-  'https://play.google.com/store/apps/details?id=com.shezadgames.citycatrunner',
+  'https://play.google.com/store/apps/details?id=com.outlierhumans.citycatrunner',
   'https://images.unsplash.com/photo-1543852786-1cf6624b9987?w=256&h=256&fit=crop&q=80',
   false, NULL,
   ARRAY['Android'],
@@ -95,12 +95,12 @@ INSERT INTO public.portfolio_apps (
   true, NULL, 'INR', 'on_request', NULL, 7
 ),
 (
-  'signflow-esign-pdf', 'SignFlow – eSign & PDF', 'com.shezad.signflow',
+  'signflow-esign-pdf', 'SignFlow – eSign & PDF', 'com.outlierhumans.signflow',
   'Productivity & Document Management',
   'Document signing and PDF utility allowing users to sign, fill, and annotate PDF documents directly on their mobile device.',
   ARRAY['Digital electronic signatures', 'PDF document viewing and filling', 'Export and share signed documents', 'Local document management'],
   'published', true, false,
-  'https://play.google.com/store/apps/details?id=com.shezad.signflow',
+  'https://play.google.com/store/apps/details?id=com.outlierhumans.signflow',
   'https://play-lh.googleusercontent.com/7ayU2M58QLgW_NoiUT-9xE049tZMliHaL8-rxpJH-lSggmq_56BayHTvH-bISgjrOVv3zml6-xiEqNqSjasl=s0-br30',
   false, NULL,
   ARRAY['Android'],

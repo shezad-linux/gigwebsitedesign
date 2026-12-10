@@ -66,9 +66,9 @@ describe("HRMS Employee & Offer Letter Verification Architecture", () => {
     assert.equal(schemaSql.includes("876459390"), false, "Must not seed hardcoded employee ID");
     assert.equal(repoSource.includes("876459390"), false, "Must not hardcode employee ID in repository");
     assert.equal(
-      repoSource.includes("Md Shezad Ansari"),
+      repoSource.includes("SEED_EMPLOYEES"),
       false,
-      "Must not hardcode unverified employee name in repository"
+      "Must not hardcode pre-seeded employees in repository"
     );
   });
 

@@ -24,12 +24,12 @@ This Master Agreement covers, without limitation, the following published Androi
 | :--- | :--- | :--- |
 | **Moonroot: Seedlight** | `com.moonroot.seedlight` | Games & Interactive Entertainment |
 | **Emberline Odyssey** | `com.lumentrail.emberlineodyssey` | Games & Interactive Entertainment |
-| **City Cat Runner** | `com.shezadgames.citycatrunner` | Games & Interactive Entertainment |
+| **City Cat Runner** | `com.outlierhumans.citycatrunner` | Games & Interactive Entertainment |
 | **GPS Map Camera : Geo Tagging** | `com.homedesignia.geocamera` | Photography, Camera & Personalization |
 | **SnapGlow Insta Filters** | `com.snapglow.app` | Photography, Camera & Personalization |
 | **AI Edge: On-Device AI** | `ai.offlinellm.assistant` | AI & Smart Utilities |
 | **Speech-to-Text AI voice typing** | `wekk.app` | AI & Smart Utilities |
-| **SignFlow – eSign & PDF** | `com.shezad.signflow` | Productivity & Document Management |
+| **SignFlow – eSign & PDF** | `com.outlierhumans.signflow` | Productivity & Document Management |
 | **DocuScan: OpenCv Smart Scanner** | `io.docuscan.app` | Productivity & Document Management |
 | **PDF Scanner & OCR - PageRay** | `com.antigravity.scanner` | Productivity & Document Management |
 | **insomnia: better sleep** | `com.insomania.bettersleep` | Health & Wellness |

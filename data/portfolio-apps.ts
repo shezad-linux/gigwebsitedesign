@@ -66,7 +66,7 @@ export const PORTFOLIO_APPS: PortfolioApp[] = [
   {
     id: "city-cat-runner",
     name: "City Cat Runner",
-    packageName: "com.shezadgames.citycatrunner",
+    packageName: "com.outlierhumans.citycatrunner",
     category: "Games & Interactive Entertainment",
     shortDescription:
       "Runner game formerly listed on Google Play. Currently suspended by Google Play and unavailable for public testing until reinstated.",
@@ -79,7 +79,7 @@ export const PORTFOLIO_APPS: PortfolioApp[] = [
     developmentStatus: "suspended",
     isPublished: false,
     isSuspended: true,
-    googlePlayUrl: "https://play.google.com/store/apps/details?id=com.shezadgames.citycatrunner",
+    googlePlayUrl: "https://play.google.com/store/apps/details?id=com.outlierhumans.citycatrunner",
     iconUrl:
       "https://images.unsplash.com/photo-1543852786-1cf6624b9987?w=256&h=256&fit=crop&q=80",
     isOpenSource: false,
@@ -224,7 +224,7 @@ export const PORTFOLIO_APPS: PortfolioApp[] = [
   {
     id: "signflow-esign-pdf",
     name: "SignFlow – eSign & PDF",
-    packageName: "com.shezad.signflow",
+    packageName: "com.outlierhumans.signflow",
     category: "Productivity & Document Management",
     shortDescription:
       "Document signing and PDF utility allowing users to sign, fill, and annotate PDF documents directly on their mobile device.",
@@ -237,7 +237,7 @@ export const PORTFOLIO_APPS: PortfolioApp[] = [
     developmentStatus: "published",
     isPublished: true,
     isSuspended: false,
-    googlePlayUrl: "https://play.google.com/store/apps/details?id=com.shezad.signflow",
+    googlePlayUrl: "https://play.google.com/store/apps/details?id=com.outlierhumans.signflow",
     iconUrl:
       "https://play-lh.googleusercontent.com/7ayU2M58QLgW_NoiUT-9xE049tZMliHaL8-rxpJH-lSggmq_56BayHTvH-bISgjrOVv3zml6-xiEqNqSjasl=s0-br30",
     isOpenSource: false,

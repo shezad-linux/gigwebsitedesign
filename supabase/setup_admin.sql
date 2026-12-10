@@ -152,14 +152,14 @@ $$;
 REVOKE ALL ON FUNCTION public.assign_admin_role_by_email(TEXT, TEXT) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.assign_admin_role_by_email(TEXT, TEXT) TO service_role;
 
--- 6. Direct Role Assignment for shezad@remotasks.si
+-- 6. Direct Role Assignment for admin@remotasks.si
 DO $$
 DECLARE
     v_user_id UUID;
 BEGIN
     SELECT id INTO v_user_id
     FROM auth.users
-    WHERE LOWER(email) = LOWER('shezad@remotasks.si');
+    WHERE LOWER(email) = LOWER('admin@remotasks.si');
 
     IF v_user_id IS NOT NULL THEN
         INSERT INTO public.user_roles (user_id, role, updated_at)
@@ -169,7 +169,7 @@ BEGIN
     END IF;
 END $$;
 
--- 7. Verification Output: Inspect role assigned to shezad@remotasks.si
+-- 7. Verification Output: Inspect role assigned to admin@remotasks.si
 SELECT 
     u.id AS user_id, 
     u.email, 
@@ -177,4 +177,4 @@ SELECT
     r.updated_at
 FROM auth.users u
 LEFT JOIN public.user_roles r ON u.id = r.user_id
-WHERE LOWER(u.email) = LOWER('shezad@remotasks.si');
+WHERE LOWER(u.email) = LOWER('admin@remotasks.si');

@@ -194,6 +194,7 @@ export const Navbar: React.FC = () => {
   const utilityNavLinks = [
     { label: "Categories", href: "/#categories", icon: Layers },
     { label: "Tracker", href: "/applications", icon: Briefcase },
+    { label: "About Us", href: "/about", icon: Info },
   ];
 
   const isAppsStudioActive =
@@ -512,14 +513,6 @@ export const Navbar: React.FC = () => {
                     </Link>
                   );
                 })}
-                <Link
-                  href="/about"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-neutral-600 hover:bg-neutral-100 hover:text-black"
-                >
-                  <Info className="w-3.5 h-3.5 text-neutral-400" />
-                  About Studio
-                </Link>
                 <Link
                   href="/contact"
                   onClick={() => setMobileMenuOpen(false)}

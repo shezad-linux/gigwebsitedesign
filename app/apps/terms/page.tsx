@@ -32,12 +32,12 @@ export const metadata: Metadata = {
 const COVERED_APPS = [
   { name: "Moonroot: Seedlight", packageId: "com.moonroot.seedlight", category: "Games" },
   { name: "Emberline Odyssey", packageId: "com.lumentrail.emberlineodyssey", category: "Games" },
-  { name: "City Cat Runner", packageId: "com.shezadgames.citycatrunner", category: "Games" },
+  { name: "City Cat Runner", packageId: "com.outlierhumans.citycatrunner", category: "Games" },
   { name: "GPS Map Camera : Geo Tagging", packageId: "com.homedesignia.geocamera", category: "Camera" },
   { name: "SnapGlow Insta Filters", packageId: "com.snapglow.app", category: "Photography" },
   { name: "AI Edge: On-Device AI", packageId: "ai.offlinellm.assistant", category: "AI Utilities" },
   { name: "Speech-to-Text AI voice typing", packageId: "wekk.app", category: "AI Utilities" },
-  { name: "SignFlow – eSign & PDF", packageId: "com.shezad.signflow", category: "Productivity" },
+  { name: "SignFlow – eSign & PDF", packageId: "com.outlierhumans.signflow", category: "Productivity" },
   { name: "DocuScan: OpenCv Smart Scanner", packageId: "io.docuscan.app", category: "Productivity" },
   { name: "PDF Scanner & OCR - PageRay", packageId: "com.antigravity.scanner", category: "Productivity" },
   { name: "insomnia: better sleep", packageId: "com.insomania.bettersleep", category: "Health & Wellness" },
@@ -120,7 +120,7 @@ export default function MasterAppsTermsPage() {
             </h2>
             <p>
               These Master Terms apply to all software, games, assets, and associated services published under our Google Play
-              developer accounts (including publisher entities <em>Shezad Games</em>, <em>Moonroot</em>, <em>Lumen Trail</em>, and <em>HomeDesignia</em>).
+              developer accounts (including publisher entities <em>Outlier Humans Private Limited</em>, <em>Moonroot</em>, <em>Lumen Trail</em>, and <em>HomeDesignia</em>).
             </p>
             <p>
               By downloading, installing, or continuing to use any of our applications listed below (or any future releases), you

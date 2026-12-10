@@ -67,7 +67,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link href="/about" className="hover:text-black transition-colors">
-                  About Our Studio
+                  About Us &amp; Ownership
                 </Link>
               </li>
               <li>
@@ -177,7 +177,9 @@ export const Footer: React.FC = () => {
 
         {/* Bottom bar */}
         <div className="mt-12 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
-          <p>© {new Date().getFullYear()} Remotasks.si. Verified AI Freelance Matcher. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} Outlier Humans Private Limited (CIN: U32909KA2025PTC201918) · Remotasks.si. All rights reserved.
+          </p>
           <div className="flex flex-wrap gap-5">
             <Link href="/privacy" className="hover:text-slate-600 transition-colors">
               Privacy Policy

@@ -32,7 +32,7 @@ describe("Portfolio Applications, Contributions & Acquisitions Suite", () => {
     {
       id: "city-cat-runner",
       name: "City Cat Runner",
-      packageName: "com.shezadgames.citycatrunner",
+      packageName: "com.outlierhumans.citycatrunner",
       category: "Games & Interactive Entertainment",
       isSuspended: true, // Specifically suspended per instructions
       isOpenSource: false,
@@ -77,7 +77,7 @@ describe("Portfolio Applications, Contributions & Acquisitions Suite", () => {
     {
       id: "signflow-esign-pdf",
       name: "SignFlow – eSign & PDF",
-      packageName: "com.shezad.signflow",
+      packageName: "com.outlierhumans.signflow",
       category: "Productivity & Document Management",
       isSuspended: false,
       isOpenSource: false,
@@ -204,7 +204,7 @@ describe("Portfolio Applications, Contributions & Acquisitions Suite", () => {
   });
 
   test("City Cat Runner is marked as suspended and unavailable for public testing", () => {
-    const cityCat = REQUIRED_14_APPS.find((a) => a.packageName === "com.shezadgames.citycatrunner");
+    const cityCat = REQUIRED_14_APPS.find((a) => a.packageName === "com.outlierhumans.citycatrunner");
     assert.ok(cityCat);
     assert.equal(cityCat.isSuspended, true);
     assert.equal(cityCat.pricingType, "on_request");

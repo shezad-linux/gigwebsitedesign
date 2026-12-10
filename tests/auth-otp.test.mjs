@@ -4,7 +4,7 @@ import crypto from "crypto";
 
 describe("Candidate Secure Authentication & Email OTP Verification Suite", () => {
   const TEST_EMAIL = "candidate.engineer@example.com";
-  const TEST_NAME = "Shezad Ansari";
+  const TEST_NAME = "Aarav Mehta";
   const TEST_SECRET = "test-secret-remotasks-2026";
 
   function generate6DigitOtp() {
