@@ -28,6 +28,7 @@ const REQUIRED_MIGRATIONS = [
   "hire_talent_seed.sql",
   "portfolio_schema.sql",
   "portfolio_seed.sql",
+  "hrms_verification_schema.sql",
 ];
 
 console.log("🔍 Verifying Supabase SQL Migrations...");

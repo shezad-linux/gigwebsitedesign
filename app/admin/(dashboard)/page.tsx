@@ -82,6 +82,7 @@ import { PortfolioContributionsTab } from "@/components/admin/PortfolioContribut
 import { PortfolioInternshipsTab } from "@/components/admin/PortfolioInternshipsTab";
 import { PortfolioCertificatesTab } from "@/components/admin/PortfolioCertificatesTab";
 import { PortfolioAcquisitionsTab } from "@/components/admin/PortfolioAcquisitionsTab";
+import { HrmsVerificationTab } from "@/components/admin/HrmsVerificationTab";
 import { Smartphone, GitPullRequest, GraduationCap } from "lucide-react";
 
 type ActiveTab =
@@ -90,6 +91,7 @@ type ActiveTab =
   | "portfolio-internships"
   | "portfolio-certificates"
   | "portfolio-acquisitions"
+  | "hrms-verification"
   | "listings"
   | "queue"
   | "evidence"
@@ -1090,6 +1092,18 @@ export default function AdminPage() {
             App Acquisitions
           </button>
 
+          <button
+            onClick={() => setActiveTab("hrms-verification")}
+            className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+              activeTab === "hrms-verification"
+                ? "border-black text-black font-bold"
+                : "border-transparent text-slate-600 hover:text-slate-900"
+            }`}
+          >
+            <ShieldCheck className="w-4 h-4 text-black" />
+            HR &amp; Offer Verification
+          </button>
+
           {/* Existing Gig Platform Tabs */}
           <button
             onClick={() => setActiveTab("listings")}
@@ -1243,6 +1257,7 @@ export default function AdminPage() {
         {activeTab === "portfolio-internships" && <PortfolioInternshipsTab />}
         {activeTab === "portfolio-certificates" && <PortfolioCertificatesTab />}
         {activeTab === "portfolio-acquisitions" && <PortfolioAcquisitionsTab />}
+        {activeTab === "hrms-verification" && <HrmsVerificationTab />}
 
         {/* TAB 1: LISTING CATALOG */}
         {activeTab === "listings" && (

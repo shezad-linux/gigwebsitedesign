@@ -56,6 +56,11 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link href="/verify-employee" className="hover:text-black transition-colors">
+                  Employee &amp; Offer Verification
+                </Link>
+              </li>
+              <li>
                 <Link href="/apps/terms" className="hover:text-black transition-colors font-medium">
                   Mobile Apps Terms (EULA)
                 </Link>

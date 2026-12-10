@@ -183,6 +183,12 @@ export const Navbar: React.FC = () => {
       icon: ShieldCheck,
       description: "Verify official Contribution Certificates",
     },
+    {
+      label: "Employee & Offer Verification",
+      href: "/verify-employee",
+      icon: CheckCircle,
+      description: "Authorized HR employment & offer letter checks",
+    },
   ];
 
   const utilityNavLinks = [
@@ -195,7 +201,8 @@ export const Navbar: React.FC = () => {
     pathname.startsWith("/open-source") ||
     pathname.startsWith("/contribute") ||
     pathname.startsWith("/acquisition") ||
-    pathname.startsWith("/verify-certificate");
+    pathname.startsWith("/verify-certificate") ||
+    pathname.startsWith("/verify-employee");
 
   const displayName =
     currentUser?.user_metadata?.full_name ||
