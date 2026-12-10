@@ -6,7 +6,6 @@ import {
   Building2,
   MapPin,
   UserCheck,
-  Globe,
   ExternalLink,
   ShieldCheck,
   ArrowRight,
@@ -70,16 +69,9 @@ export default function AboutPage() {
             </div>
 
             <div className="pt-4 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-3 text-xs">
-              <a
-                href="https://outlierhumans.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-semibold text-neutral-900 hover:underline"
-              >
-                <Globe className="w-3.5 h-3.5" />
-                outlierhumans.com
-                <ExternalLink className="w-3 h-3 text-neutral-500" />
-              </a>
+              <span className="font-mono text-[11px] text-neutral-500">
+                Registered in Karnataka, India
+              </span>
               <Link
                 href="/verify-employee"
                 className="inline-flex items-center gap-1 font-medium text-neutral-600 hover:text-black transition-colors"
@@ -182,18 +174,6 @@ export default function AboutPage() {
                   <span className="font-mono font-semibold text-neutral-900">
                     U32909KA2025PTC201918
                   </span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-neutral-500">Website:</span>
-                  <a
-                    href="https://outlierhumans.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-mono font-semibold text-neutral-900 hover:underline inline-flex items-center gap-1"
-                  >
-                    outlierhumans.com
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
                 </div>
               </div>
             </div>
